@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "dac"
 version = "1.0.0"
 description = "Detection as code: Sigma rules linted, tested and measured against recorded attacks; every rule evaluated twice (an own evaluator against pySigma's SQLite backend)."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
   "pysigma>=2.5",
