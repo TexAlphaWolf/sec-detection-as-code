@@ -1,0 +1,24 @@
+title: LSASS dump through comsvcs.dll MiniDump
+id: c964fb07-08ba-40b6-8767-8753448be04e
+status: test
+description: 'rundll32 calls the MiniDump export of comsvcs.dll (by name or as ordinal #24), a built-in way to write a process''s memory, LSASS''s in practice, to a file.'
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.credential-access
+- attack.t1003.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_dll:
+    CommandLine|contains: 'comsvcs'
+  selection_export:
+    CommandLine|contains:
+    - 'minidump'
+    - '#24'
+    - '#+24'
+  condition: selection_dll and selection_export
+falsepositives:
+- Unlikely
+level: critical

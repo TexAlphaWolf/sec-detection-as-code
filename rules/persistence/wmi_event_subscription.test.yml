@@ -1,0 +1,12 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 20
+  Operation: Created
+  Name: Updater
+  Type: Command Line
+  Destination: powershell -nop -c ...
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 21
+  Operation: Created
+  Consumer: NTEventLogEventConsumer.Name="SCM Event Log Consumer"

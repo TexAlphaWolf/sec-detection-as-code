@@ -1,0 +1,22 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 10
+  SourceImage: C:\Users\bob\AppData\Local\Temp\m.exe
+  TargetImage: C:\Windows\system32\lsass.exe
+  GrantedAccess: '0x1010'
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 10
+  SourceImage: C:\Windows\System32\rundll32.exe
+  TargetImage: C:\WINDOWS\SYSTEM32\LSASS.EXE
+  GrantedAccess: '0x1FFFFF'
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 10
+  SourceImage: C:\Windows\system32\svchost.exe
+  TargetImage: C:\Windows\system32\lsass.exe
+  GrantedAccess: '0x1410'
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 10
+  SourceImage: C:\Tools\x.exe
+  TargetImage: C:\Windows\system32\lsass.exe
+  GrantedAccess: '0x1000'

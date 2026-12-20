@@ -1,0 +1,23 @@
+title: PowerShell started with an encoded command
+id: edd2ce50-250c-427b-9921-1ab4875ca35f
+status: test
+description: powershell.exe or pwsh.exe runs a base64-encoded command (-EncodedCommand and its abbreviations), which hides the script from a quick look at the command line.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+    - '\powershell.exe'
+    - '\pwsh.exe'
+  selection_enc:
+    CommandLine|re|i: '\s[-/–—―]e(c|n|nc|nco|ncod|ncode|ncoded|ncodedc|ncodedco|ncodedcom|ncodedcomm|ncodedcomma|ncodedcomman|ncodedcommand)?\s+[A-Za-z0-9+/=]{20,}'
+  condition: all of selection_*
+falsepositives:
+- Management software that passes encoded commands
+level: medium

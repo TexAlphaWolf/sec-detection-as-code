@@ -1,0 +1,31 @@
+title: Registry hives with credentials saved by reg.exe
+id: a889d7a6-7257-417d-a99f-d26049a89e37
+status: test
+description: reg.exe saves or exports the SAM, SYSTEM or SECURITY hive, from which local password hashes and LSA secrets can be read offline.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.credential-access
+- attack.t1003.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith: '\reg.exe'
+  selection_verb:
+    CommandLine|contains:
+    - ' save '
+    - ' export '
+  selection_hive:
+    CommandLine|contains:
+    - 'hklm\sam'
+    - 'hklm\system'
+    - 'hklm\security'
+    - 'hkey_local_machine\sam'
+    - 'hkey_local_machine\system'
+    - 'hkey_local_machine\security'
+  condition: all of selection_*
+falsepositives:
+- Backup scripts that export the registry
+level: high

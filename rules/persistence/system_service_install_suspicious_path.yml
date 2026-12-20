@@ -1,0 +1,33 @@
+title: Service installed with a command shell or a user-writable path
+id: 94ffc14d-b32c-4c94-b937-7b8f719e58c0
+status: test
+description: The Service Control Manager reports a new service (event 7045) whose binary is a shell, PowerShell, rundll32 or a file in a user-writable folder, as remote execution tools and attackers create
+  them.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.persistence
+- attack.t1543.003
+- attack.execution
+- attack.t1569.002
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+    Provider_Name: 'Service Control Manager'
+  selection_path:
+    ImagePath|contains:
+    - 'cmd.exe'
+    - '%COMSPEC%'
+    - 'powershell'
+    - 'rundll32'
+    - '\AppData\'
+    - '\Temp\'
+    - '\Users\Public\'
+    - '\ADMIN$\'
+  condition: selection and selection_path
+falsepositives:
+- Some legitimate installers run from Temp
+level: high

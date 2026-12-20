@@ -1,0 +1,26 @@
+title: Directory replication requested by an account that is not a domain controller
+id: 3338649a-c378-42bf-a9d5-822be3b8f044
+status: test
+description: An account asks for the directory replication rights (the DCSync technique), which return the password hashes of any account; domain controllers, whose names end in '$', do this normally.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.credential-access
+- attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    AccessMask: '0x100'
+    Properties|contains:
+    - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+    - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+    - '89e95b76-444d-4c62-991a-0facbeda640c'
+  filter_dc:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_dc
+falsepositives:
+- Azure AD Connect and other synchronisation accounts
+level: critical

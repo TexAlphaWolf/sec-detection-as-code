@@ -1,0 +1,12 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\schtasks.exe
+  CommandLine: schtasks /create /tn upd /tr C:\t\a.exe /sc onlogon /ru SYSTEM
+  ParentImage: C:\Windows\explorer.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\schtasks.exe
+  CommandLine: schtasks /query /fo LIST
+  ParentImage: C:\Windows\explorer.exe

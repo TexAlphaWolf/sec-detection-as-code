@@ -1,0 +1,32 @@
+title: Shadow copies or backup catalog deleted
+id: f8b96cc6-2cfe-46d7-8c66-f6e5490ffe65
+status: test
+description: vssadmin, wmic or wbadmin delete the volume shadow copies or the backup catalog, which removes the easiest way back after ransomware.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.impact
+- attack.t1490
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_vssadmin:
+    CommandLine|contains|all:
+    - 'vssadmin'
+    - 'delete'
+    - 'shadows'
+  selection_wmic:
+    CommandLine|contains|all:
+    - 'wmic'
+    - 'shadowcopy'
+    - 'delete'
+  selection_wbadmin:
+    CommandLine|contains|all:
+    - 'wbadmin'
+    - 'delete'
+    - 'catalog'
+  condition: 1 of selection_*
+falsepositives:
+- Administrators freeing disk space
+level: high

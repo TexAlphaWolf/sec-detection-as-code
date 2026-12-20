@@ -1,0 +1,27 @@
+title: Thread started in another process by a script host or proxy binary
+id: eab6dbbf-b178-4201-803c-7c28cf51a756
+status: test
+description: PowerShell, a script host, mshta, rundll32 or regsvr32 starts a thread in another process (Sysmon event 8), how many loaders inject code.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.stealth
+- attack.privilege-escalation
+- attack.t1055
+logsource:
+  product: windows
+  category: create_remote_thread
+detection:
+  selection:
+    SourceImage|endswith:
+    - '\powershell.exe'
+    - '\pwsh.exe'
+    - '\wscript.exe'
+    - '\cscript.exe'
+    - '\mshta.exe'
+    - '\rundll32.exe'
+    - '\regsvr32.exe'
+  condition: selection
+falsepositives:
+- Rare; some management scripts
+level: high

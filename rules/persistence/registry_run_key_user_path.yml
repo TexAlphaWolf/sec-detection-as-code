@@ -1,0 +1,30 @@
+title: Run key pointing to a user-writable folder or a script host
+id: 239cf3b8-5a2e-4843-8ec5-cae8603ab88f
+status: test
+description: A Run or RunOnce value is set to a program in AppData, Temp, Public or ProgramData, or to PowerShell, mshta or rundll32, so that it starts at every logon.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.persistence
+- attack.t1547.001
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection_key:
+    TargetObject|contains:
+    - '\Software\Microsoft\Windows\CurrentVersion\Run\'
+    - '\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+  selection_value:
+    Details|contains:
+    - '\AppData\'
+    - '\Temp\'
+    - '\Users\Public\'
+    - '\ProgramData\'
+    - 'powershell'
+    - 'mshta'
+    - 'rundll32'
+  condition: all of selection_*
+falsepositives:
+- Software installed per user (Teams, OneDrive and similar)
+level: medium

@@ -1,0 +1,290 @@
+{
+ "kind": "pack",
+ "version": "1.0.0",
+ "rules": 25,
+ "cases": 64,
+ "failures": 0,
+ "findings": [],
+ "techniques": [
+  "T1003.001",
+  "T1003.002",
+  "T1003.003",
+  "T1003.006",
+  "T1021.002",
+  "T1047",
+  "T1053.005",
+  "T1055",
+  "T1059.001",
+  "T1098",
+  "T1105",
+  "T1204.002",
+  "T1218.010",
+  "T1490",
+  "T1543.003",
+  "T1546.003",
+  "T1547.001",
+  "T1550.002",
+  "T1558.003",
+  "T1566.001",
+  "T1569.002",
+  "T1685",
+  "T1685.005"
+ ],
+ "results": [
+  {
+   "path": "command_and_control/proc_creation_certutil_download.yml",
+   "title": "File downloaded with certutil",
+   "techniques": [
+    "T1105"
+   ],
+   "level": "high",
+   "cases": 3,
+   "failures": []
+  },
+  {
+   "path": "credential_access/proc_access_lsass_memory_read.yml",
+   "title": "LSASS memory opened for reading by an unexpected process",
+   "techniques": [
+    "T1003.001"
+   ],
+   "level": "high",
+   "cases": 4,
+   "failures": []
+  },
+  {
+   "path": "credential_access/proc_creation_comsvcs_minidump.yml",
+   "title": "LSASS dump through comsvcs.dll MiniDump",
+   "techniques": [
+    "T1003.001"
+   ],
+   "level": "critical",
+   "cases": 3,
+   "failures": []
+  },
+  {
+   "path": "credential_access/proc_creation_esentutl_locked_copy.yml",
+   "title": "Locked credential stores copied with esentutl",
+   "techniques": [
+    "T1003.002",
+    "T1003.003"
+   ],
+   "level": "high",
+   "cases": 3,
+   "failures": []
+  },
+  {
+   "path": "credential_access/proc_creation_ntdsutil_ifm.yml",
+   "title": "Active Directory database copied with ntdsutil",
+   "techniques": [
+    "T1003.003"
+   ],
+   "level": "high",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "credential_access/proc_creation_reg_save_hives.yml",
+   "title": "Registry hives with credentials saved by reg.exe",
+   "techniques": [
+    "T1003.002"
+   ],
+   "level": "high",
+   "cases": 4,
+   "failures": []
+  },
+  {
+   "path": "credential_access/security_dcsync_replication.yml",
+   "title": "Directory replication requested by an account that is not a domain controller",
+   "techniques": [
+    "T1003.006"
+   ],
+   "level": "critical",
+   "cases": 3,
+   "failures": []
+  },
+  {
+   "path": "credential_access/security_kerberoast_rc4.yml",
+   "title": "Kerberos service ticket requested with RC4 encryption",
+   "techniques": [
+    "T1558.003"
+   ],
+   "level": "medium",
+   "cases": 3,
+   "failures": []
+  },
+  {
+   "path": "defense_impairment/ps_script_defender_tampering.yml",
+   "title": "Microsoft Defender protection turned off from PowerShell",
+   "techniques": [
+    "T1685"
+   ],
+   "level": "high",
+   "cases": 3,
+   "failures": []
+  },
+  {
+   "path": "defense_impairment/security_log_cleared.yml",
+   "title": "Security event log cleared",
+   "techniques": [
+    "T1685.005"
+   ],
+   "level": "high",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "execution/pipe_remote_service_tools.yml",
+   "title": "Named pipe of a remote service execution tool",
+   "techniques": [
+    "T1021.002",
+    "T1569.002"
+   ],
+   "level": "medium",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "execution/proc_creation_encoded_powershell.yml",
+   "title": "PowerShell started with an encoded command",
+   "techniques": [
+    "T1059.001"
+   ],
+   "level": "medium",
+   "cases": 4,
+   "failures": []
+  },
+  {
+   "path": "execution/proc_creation_office_child_shell.yml",
+   "title": "Office application starts a shell or script host",
+   "techniques": [
+    "T1204.002",
+    "T1566.001"
+   ],
+   "level": "high",
+   "cases": 3,
+   "failures": []
+  },
+  {
+   "path": "execution/proc_creation_wmic_remote_process.yml",
+   "title": "Process started on another computer through WMI",
+   "techniques": [
+    "T1047"
+   ],
+   "level": "medium",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "execution/ps_script_download_cradle.yml",
+   "title": "PowerShell downloads code and runs it in memory",
+   "techniques": [
+    "T1059.001",
+    "T1105"
+   ],
+   "level": "medium",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "impact/proc_creation_shadow_copy_delete.yml",
+   "title": "Shadow copies or backup catalog deleted",
+   "techniques": [
+    "T1490"
+   ],
+   "level": "high",
+   "cases": 3,
+   "failures": []
+  },
+  {
+   "path": "lateral_movement/security_logon_new_credentials_pth.yml",
+   "title": "Logon with new credentials through seclogo (overpass-the-hash)",
+   "techniques": [
+    "T1550.002"
+   ],
+   "level": "medium",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "persistence/proc_creation_sc_create_service.yml",
+   "title": "Service created with sc.exe",
+   "techniques": [
+    "T1543.003"
+   ],
+   "level": "medium",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "persistence/proc_creation_schtasks_create.yml",
+   "title": "Scheduled task created from the command line",
+   "techniques": [
+    "T1053.005"
+   ],
+   "level": "low",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "persistence/registry_run_key_user_path.yml",
+   "title": "Run key pointing to a user-writable folder or a script host",
+   "techniques": [
+    "T1547.001"
+   ],
+   "level": "medium",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "persistence/security_admin_group_member_added.yml",
+   "title": "Account added to the local Administrators group",
+   "techniques": [
+    "T1098"
+   ],
+   "level": "medium",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "persistence/system_service_install_suspicious_path.yml",
+   "title": "Service installed with a command shell or a user-writable path",
+   "techniques": [
+    "T1543.003",
+    "T1569.002"
+   ],
+   "level": "high",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "persistence/wmi_event_subscription.yml",
+   "title": "WMI event subscription created",
+   "techniques": [
+    "T1546.003"
+   ],
+   "level": "high",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "privilege_escalation/create_remote_thread_from_script_host.yml",
+   "title": "Thread started in another process by a script host or proxy binary",
+   "techniques": [
+    "T1055"
+   ],
+   "level": "high",
+   "cases": 2,
+   "failures": []
+  },
+  {
+   "path": "stealth/proc_creation_regsvr32_scriptlet.yml",
+   "title": "Remote scriptlet run by regsvr32",
+   "techniques": [
+    "T1218.010"
+   ],
+   "level": "high",
+   "cases": 2,
+   "failures": []
+  }
+ ]
+}

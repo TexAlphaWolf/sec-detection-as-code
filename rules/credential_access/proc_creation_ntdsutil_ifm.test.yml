@@ -1,0 +1,12 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\ntdsutil.exe
+  CommandLine: ntdsutil "ac i ntds" "ifm" "create full c:\temp" q q
+  ParentImage: C:\Windows\explorer.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\ntdsutil.exe
+  CommandLine: ntdsutil "metadata cleanup" q
+  ParentImage: C:\Windows\explorer.exe

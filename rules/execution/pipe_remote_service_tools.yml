@@ -1,0 +1,25 @@
+title: Named pipe of a remote service execution tool
+id: ca9a1de1-fc7c-4edf-b379-06dc98069718
+status: test
+description: A named pipe used by PsExec, PAExec, RemCom or CSExec appears, which these tools create to run commands on another computer.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.execution
+- attack.t1569.002
+- attack.lateral-movement
+- attack.t1021.002
+logsource:
+  product: windows
+  category: pipe_created
+detection:
+  selection:
+    PipeName|startswith:
+    - '\PSEXESVC'
+    - '\RemCom'
+    - '\csexecsvc'
+    - '\PAExec'
+  condition: selection
+falsepositives:
+- Administrators using PsExec
+level: medium

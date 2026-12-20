@@ -1,0 +1,25 @@
+title: Active Directory database copied with ntdsutil
+id: 2686f57d-b010-4019-bc73-fbeb77b49860
+status: test
+description: ntdsutil creates an install-from-media copy (ifm) of the Active Directory database, which holds the password hashes of every domain account.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.credential-access
+- attack.t1003.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains: 'ntdsutil'
+    CommandLine|contains|all:
+    - 'ifm'
+  selection_create:
+    CommandLine|contains:
+    - 'create full'
+    - 'cr fu'
+  condition: selection and selection_create
+falsepositives:
+- Domain controller promotion from media, planned by administrators
+level: high

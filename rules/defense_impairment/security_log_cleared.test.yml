@@ -1,0 +1,8 @@
+match:
+- Channel: Security
+  EventID: 1102
+  SubjectUserName: admin
+nomatch:
+- Channel: Security
+  EventID: 4624
+  SubjectUserName: admin

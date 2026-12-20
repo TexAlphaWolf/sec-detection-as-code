@@ -1,0 +1,22 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\reg.exe
+  CommandLine: reg save HKLM\SAM C:\temp\sam.save
+  ParentImage: C:\Windows\explorer.exe
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\reg.exe
+  CommandLine: reg.exe save hklm\security sec.hiv /y
+  ParentImage: C:\Windows\explorer.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\reg.exe
+  CommandLine: reg query HKLM\SYSTEM\CurrentControlSet
+  ParentImage: C:\Windows\explorer.exe
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\reg.exe
+  CommandLine: reg save HKCU\Software\App app.hiv
+  ParentImage: C:\Windows\explorer.exe

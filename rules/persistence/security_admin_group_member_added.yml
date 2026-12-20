@@ -1,0 +1,23 @@
+title: Account added to the local Administrators group
+id: 1a85c3b9-e6d5-44d7-9d9a-32869800cb91
+status: test
+description: A member is added to BUILTIN\Administrators (event 4732), which gives full control of the computer.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.persistence
+- attack.t1098
+- attack.privilege-escalation
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+  selection_group:
+  - TargetSid: 'S-1-5-32-544'
+  - TargetUserName: 'Administrators'
+  condition: selection and selection_group
+falsepositives:
+- Administrators granting rights on purpose
+level: medium

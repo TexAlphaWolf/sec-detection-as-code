@@ -1,0 +1,17 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\rundll32.exe
+  CommandLine: rundll32.exe C:\windows\System32\comsvcs.dll, MiniDump 624 C:\temp\l.dmp full
+  ParentImage: C:\Windows\explorer.exe
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\rundll32.exe
+  CommandLine: 'rundll32 comsvcs.dll #24 624 out.bin full'
+  ParentImage: C:\Windows\explorer.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\rundll32.exe
+  CommandLine: rundll32.exe shell32.dll,Control_RunDLL
+  ParentImage: C:\Windows\explorer.exe

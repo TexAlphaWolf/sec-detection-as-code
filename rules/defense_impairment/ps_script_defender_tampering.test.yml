@@ -1,0 +1,11 @@
+match:
+- Channel: Microsoft-Windows-PowerShell/Operational
+  EventID: 4104
+  ScriptBlockText: Set-MpPreference -DisableRealtimeMonitoring $true
+nomatch:
+- Channel: Microsoft-Windows-PowerShell/Operational
+  EventID: 4104
+  ScriptBlockText: Get-MpPreference | Select ExclusionPath
+- Channel: Microsoft-Windows-PowerShell/Operational
+  EventID: 4103
+  ScriptBlockText: Set-MpPreference -DisableRealtimeMonitoring $true

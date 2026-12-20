@@ -1,0 +1,39 @@
+title: LSASS memory opened for reading by an unexpected process
+id: 9383e8dc-d966-4a51-83b0-30aa62a29288
+status: test
+description: A process opens lsass.exe with an access mask that allows reading its memory, the first step of most credential dumping tools; the usual system readers are left out.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.credential-access
+- attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+    - '0x1010'
+    - '0x1410'
+    - '0x1418'
+    - '0x1438'
+    - '0x143a'
+    - '0x1f0fff'
+    - '0x1f1fff'
+    - '0x1f2fff'
+    - '0x1f3fff'
+    - '0x1fffff'
+  filter_system:
+    SourceImage|endswith:
+    - '\wininit.exe'
+    - '\csrss.exe'
+    - '\services.exe'
+    - '\svchost.exe'
+    - '\lsm.exe'
+    - '\MsMpEng.exe'
+    - '\wmiprvse.exe'
+  condition: selection and not filter_system
+falsepositives:
+- Security and backup products that read LSASS; add them to the filter
+level: high

@@ -1,0 +1,12 @@
+match:
+- Channel: System
+  EventID: 7045
+  Provider_Name: Service Control Manager
+  ServiceName: x
+  ImagePath: '%COMSPEC% /Q /c echo dir > \\127.0.0.1\C$\__output 2>&1'
+nomatch:
+- Channel: System
+  EventID: 7045
+  Provider_Name: Service Control Manager
+  ServiceName: Spooler2
+  ImagePath: C:\Windows\System32\spoolsv.exe

@@ -1,0 +1,25 @@
+title: Kerberos service ticket requested with RC4 encryption
+id: 208c1561-0455-4f58-88d3-2c5bd10c07fc
+status: test
+description: A service ticket for a user account is issued with RC4 (0x17), which is what Kerberoasting tools ask for so that the ticket can be cracked offline.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.credential-access
+- attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+    Status: '0x0'
+  filter_machine:
+    ServiceName|endswith: '$'
+  filter_krbtgt:
+    ServiceName: 'krbtgt'
+  condition: selection and not 1 of filter_*
+falsepositives:
+- Old systems and applications that only support RC4
+level: medium

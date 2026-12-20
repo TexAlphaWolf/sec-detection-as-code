@@ -1,0 +1,17 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\esentutl.exe
+  CommandLine: esentutl.exe /y /vss c:\windows\system32\config\SAM /d c:\temp\sam
+  ParentImage: C:\Windows\explorer.exe
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\esentutl.exe
+  CommandLine: esentutl -y -vss C:\Windows\NTDS\ntds.dit -d C:\t\n.dit
+  ParentImage: C:\Windows\explorer.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\esentutl.exe
+  CommandLine: esentutl /y C:\data\db.edb /d C:\backup\db.edb
+  ParentImage: C:\Windows\explorer.exe

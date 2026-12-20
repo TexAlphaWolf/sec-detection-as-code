@@ -1,0 +1,19 @@
+title: Security event log cleared
+id: 679789a2-4cdf-4a2a-a043-93e3f782bd8d
+status: test
+description: The Security log was cleared (event 1102), which hides what happened before.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.defense-impairment
+- attack.t1685.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+- Administrators clearing logs on purpose; rare on a managed system
+level: high

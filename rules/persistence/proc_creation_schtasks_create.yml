@@ -1,0 +1,21 @@
+title: Scheduled task created from the command line
+id: 91a94383-1e21-44c2-8777-09c2c0a7f8fb
+status: test
+description: schtasks.exe creates a task; worth a look when it is followed by other activity, since tasks are a common way to persist and to run code as SYSTEM.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.persistence
+- attack.execution
+- attack.t1053.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|windash|contains: ' -create '
+  condition: selection
+falsepositives:
+- Software installers and administrators
+level: low

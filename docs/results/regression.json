@@ -1,0 +1,15 @@
+{
+ "kind": "regression",
+ "product": "windows",
+ "rules": 2403,
+ "skipped": 0,
+ "samples": 187,
+ "no_json": 11,
+ "not_found": 0,
+ "checked": 176,
+ "with_count": 154,
+ "own_ok": 176,
+ "reference_ok": 176,
+ "same": 176,
+ "failures": []
+}

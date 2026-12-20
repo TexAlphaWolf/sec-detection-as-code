@@ -1,0 +1,10 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 17
+  PipeName: \PSEXESVC-WS6-1234-stdin
+  Image: C:\Windows\PSEXESVC.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 17
+  PipeName: \mojo.123.456
+  Image: C:\Program Files\Google\Chrome\Application\chrome.exe

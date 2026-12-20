@@ -1,0 +1,10 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 13
+  TargetObject: HKU\S-1-5-21-1\Software\Microsoft\Windows\CurrentVersion\Run\Updater
+  Details: C:\Users\bob\AppData\Roaming\up.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 13
+  TargetObject: HKLM\Software\Microsoft\Windows\CurrentVersion\Run\Audio
+  Details: C:\Program Files\Realtek\rt.exe

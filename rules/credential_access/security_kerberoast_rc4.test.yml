@@ -1,0 +1,17 @@
+match:
+- Channel: Security
+  EventID: 4769
+  ServiceName: sqlsvc
+  TicketEncryptionType: '0x17'
+  Status: '0x0'
+nomatch:
+- Channel: Security
+  EventID: 4769
+  ServiceName: WORKSTATION6$
+  TicketEncryptionType: '0x17'
+  Status: '0x0'
+- Channel: Security
+  EventID: 4769
+  ServiceName: sqlsvc
+  TicketEncryptionType: '0x12'
+  Status: '0x0'

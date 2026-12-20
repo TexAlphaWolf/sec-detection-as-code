@@ -1,0 +1,22 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  CommandLine: powershell -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAA=
+  ParentImage: C:\Windows\explorer.exe
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Program Files\PowerShell\7\pwsh.exe
+  CommandLine: pwsh /EncodedCommand ZQBjAGgAbwAgAGgAZQBsAGwAbwAgAHcAbwByAGwAZAA=
+  ParentImage: C:\Windows\explorer.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  CommandLine: powershell -ExecutionPolicy Bypass -File C:\scripts\enc.ps1
+  ParentImage: C:\Windows\explorer.exe
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  CommandLine: powershell -e short
+  ParentImage: C:\Windows\explorer.exe

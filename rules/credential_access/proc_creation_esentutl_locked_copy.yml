@@ -1,0 +1,28 @@
+title: Locked credential stores copied with esentutl
+id: 7c0b27bb-6366-46f5-a761-d735414f9615
+status: test
+description: esentutl copies a file through the Volume Shadow Copy Service (/vss), which reads files that Windows keeps locked, such as the SAM hive or ntds.dit.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.credential-access
+- attack.t1003.002
+- attack.t1003.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith: '\esentutl.exe'
+  selection_vss:
+    CommandLine|windash|contains: ' -vss'
+  selection_target:
+    CommandLine|contains:
+    - '\config\sam'
+    - '\config\system'
+    - '\config\security'
+    - 'ntds.dit'
+  condition: all of selection_*
+falsepositives:
+- Unlikely
+level: high

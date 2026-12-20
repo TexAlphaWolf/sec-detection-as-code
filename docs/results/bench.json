@@ -1,0 +1,49 @@
+{
+ "kind": "bench",
+ "environment": {
+  "dac": "1.0.0",
+  "python": "3.14.11",
+  "system": "Linux x86_64",
+  "cpus": 12,
+  "repeat": 3,
+  "seed": 1
+ },
+ "steps": [
+  {
+   "rules": 100,
+   "events": 1000,
+   "what": "dac (Python)",
+   "seconds": 0.3244006850000005
+  },
+  {
+   "rules": 100,
+   "events": 1000,
+   "what": "pySigma SQLite (table and queries)",
+   "seconds": 0.04038441599914222
+  },
+  {
+   "rules": 500,
+   "events": 2000,
+   "what": "dac (Python)",
+   "seconds": 3.326152137000463
+  },
+  {
+   "rules": 500,
+   "events": 2000,
+   "what": "pySigma SQLite (table and queries)",
+   "seconds": 0.4317986320002092
+  }
+ ],
+ "fuzz": {
+  "rules": 3000,
+  "events": 300,
+  "seed": 1,
+  "compared": 3000,
+  "refused_own": 0,
+  "refused_reference": 0,
+  "pairs": 900000,
+  "matches": 265971,
+  "disagreements": 0,
+  "examples": []
+ }
+}

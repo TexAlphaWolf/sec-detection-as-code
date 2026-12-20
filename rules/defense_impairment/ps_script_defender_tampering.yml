@@ -1,0 +1,29 @@
+title: Microsoft Defender protection turned off from PowerShell
+id: cf5dc056-c433-468c-b6ac-96364300b579
+status: test
+description: A script calls Set-MpPreference or Add-MpPreference to switch off real-time, behaviour or download scanning, or to exclude a path.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.defense-impairment
+- attack.t1685
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection_cmdlet:
+    ScriptBlockText|contains:
+    - 'Set-MpPreference'
+    - 'Add-MpPreference'
+  selection_option:
+    ScriptBlockText|contains:
+    - 'DisableRealtimeMonitoring'
+    - 'DisableBehaviorMonitoring'
+    - 'DisableIOAVProtection'
+    - 'DisableScriptScanning'
+    - 'ExclusionPath'
+    - 'ExclusionProcess'
+  condition: all of selection_*
+falsepositives:
+- Deployment scripts that set exclusions for an application
+level: high

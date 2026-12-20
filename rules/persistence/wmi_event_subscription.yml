@@ -1,0 +1,24 @@
+title: WMI event subscription created
+id: 82714a00-47dd-4f41-b62c-9ce904b1b13c
+status: test
+description: 'A WMI filter, consumer or binding is created (Sysmon events 19 to 21): a subscription runs code when an event happens, a quiet way to persist. Windows'' own SCM Event Log consumer is left
+  out.'
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.persistence
+- attack.t1546.003
+logsource:
+  product: windows
+  category: wmi_event
+detection:
+  selection:
+    Operation: 'Created'
+  filter_scm:
+    Name|contains: 'SCM Event Log'
+  filter_scm_consumer:
+    Consumer|contains: 'SCM Event Log'
+  condition: selection and not 1 of filter_*
+falsepositives:
+- Management agents that use WMI subscriptions
+level: high

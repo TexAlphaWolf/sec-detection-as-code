@@ -1,0 +1,31 @@
+title: PowerShell downloads code and runs it in memory
+id: 9124675a-99c6-4096-a624-7c650a0ad26c
+status: test
+description: A script block downloads text with Net.WebClient, Invoke-WebRequest or BITS and passes it to Invoke-Expression, the classic download cradle.
+author: Luca Tessitore
+date: '2026-12-18'
+tags:
+- attack.execution
+- attack.t1059.001
+- attack.command-and-control
+- attack.t1105
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection_download:
+    ScriptBlockText|contains:
+    - 'Net.WebClient'
+    - 'DownloadString'
+    - 'DownloadData'
+    - 'Invoke-WebRequest'
+    - 'Invoke-RestMethod'
+    - 'Start-BitsTransfer'
+  selection_exec:
+    ScriptBlockText|contains:
+    - 'IEX'
+    - 'Invoke-Expression'
+  condition: all of selection_*
+falsepositives:
+- Installers that bootstrap themselves this way
+level: medium

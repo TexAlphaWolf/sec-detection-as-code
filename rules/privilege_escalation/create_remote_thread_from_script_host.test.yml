@@ -1,0 +1,10 @@
+match:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 8
+  SourceImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  TargetImage: C:\Windows\System32\notepad.exe
+nomatch:
+- Channel: Microsoft-Windows-Sysmon/Operational
+  EventID: 8
+  SourceImage: C:\Windows\System32\csrss.exe
+  TargetImage: C:\Windows\System32\notepad.exe
